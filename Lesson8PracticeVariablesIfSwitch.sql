@@ -1,0 +1,123 @@
+-- VIEWS 
+USE Northwind
+GO
+CREATE VIEW ExpensiveProducts
+WITH ENCRYPTION
+-- WITH SCHEMABINDING
+AS
+SELECT P.ProductID,P.ProductName,C.CategoryName , P.UnitPrice
+FROM Products AS P
+JOIN Categories AS C ON P.CategoryID = C.CategoryID
+WHERE P.UnitPrice > 70
+GO
+SELECT* FROM ExpensiveProducts AS EP
+WHERE EP.UnitPrice > 100
+GO
+SELECT * FROM INFORMATION_SCHEMA.VIEWS
+SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+SELECT * FROM INFORMATION_SCHEMA.TABLES
+GO
+SELECT * FROM sys.tables
+SELECT * FROM sys.views
+SELECT * FROM sys.foreign_keys
+SELECT * FROM sys.check_constraints
+SELECT * FROM sys.default_constraints
+GO
+DROP VIEW ExpensiveProducts
+GO
+
+-- VARIABLE 
+DECLARE @num1 AS INT -- define 
+SELECT @num1 
+GO
+DECLARE @num2 AS INT = 222 -- initialize
+PRINT @num2
+GO
+DECLARE @num3 AS INT -- initialize
+SELECT @num3 
+GO
+DECLARE @num4 AS INT = 18
+PRINT 'Result is : ' + CAST(@num4 AS NVARCHAR(2))
+GO
+USE [Library]
+GO
+DECLARE @Result INT = (
+	SELECT COUNT(*) 
+	FROM Authors
+)
+SELECT @Result AS Result
+PRINT @Result
+GO
+-- if , else if , else
+DECLARE @NUM AS INT = 154 , @NUM2 AS INT = 154 
+IF @NUM > @NUM2
+	PRINT 'NUM1 IS GREATER THAN NUM2 !'
+ELSE IF @NUM = @NUM2
+	PRINT 'NUM2 IS EQUAL TO NUM1 ! '
+ELSE 
+	PRINT 'NUM2 IS GREATER THAN NUM1 ! '
+GO
+-- IIF 
+SELECT S.FirstName + ' ' + S.LastName AS [FULL NAME] ,
+IIF(S.Term = 2,'2 CI KURS ','2 CI KURS OLMAYAN') AS KURS
+FROM Students AS S
+GO
+-- CASE WHEN THEN 
+
+-- EXAMPLE 1 SIMPLE 'CASE'
+SELECT S.FirstName + ' ' + S.LastName AS [FULL NAME],
+CASE S.FirstName
+	WHEN 'Olga' THEN 'MEN OLGAYAM'
+	ELSE 'MENIM ADIM DEVELOPER TEREFINDEN QEYD OLUNMAYIB'
+END AS [BEGIN CHAR OF NAME]
+FROM Students AS S
+GO
+-- EXAMPLE 2 SEARCHED 'CASE'
+USE Northwind
+GO
+SELECT  P.ProductName,
+CASE 
+	WHEN UnitPrice < 10 THEN 'FREE'
+	WHEN UnitPrice IN (10,11,12) THEN 'CHEAP'
+	WHEN UnitPrice  IN (52,53) THEN 'EXPENSIVE'
+	WHEN UnitPrice BETWEEN 54 AND 1000 THEN 'VERY EXPENSIVE'
+	ELSE 'UNKNOWN'
+END AS [Product Price]
+FROM Products AS P
+GO
+-- TASK : 
+SELECT CONCAT(E.FirstName,' ',E.LastName) AS [Full name],
+CASE 
+	WHEN MONTH(E.BirthDate) IN (12,1,2) THEN 'Winter'
+	WHEN MONTH(E.BirthDate) IN (3,4,5) THEN 'Spring'
+	WHEN MONTH(E.BirthDate) IN (6,7,8) THEN 'Summer'
+	WHEN MONTH (E.BirthDate) IN (9,10,11) THEN 'Autumn'
+END AS [Birth Fesil],City 
+FROM Employees AS E
+
+-- TASK 1 : 
+DECLARE @NUM AS BIGINT = 5 , @FACTORIAL AS BIGINT = 1 
+
+WHILE @NUM > 0
+	BEGIN
+		SET @FACTORIAL *= @NUM
+		SET @NUM -= 1
+	END
+PRINT CONCAT('FACTORIAL  IS ',@FACTORIAL)
+
+-- TASK 2 : 
+DECLARE @SUM AS INT = 0 , @MULT AS BIGINT = 1 , @i AS TINYINT = 1 , @NUM2 AS TINYINT = 5
+
+WHILE @i < @NUM2
+	BEGIN
+		IF @i % 2 = 0
+			SET	@SUM += @i
+		ELSE 
+			SET @MULT *= @i
+		SET @i += 1
+	END
+PRINT CONCAT('CUT EDEDLERIN CEMI : ',@SUM)
+PRINT CONCAT('TEK EDEDLERIN HASILI : ',@MULT)
+
+
+
